@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SOLFEGGIO_FREQUENCIES, getClosestNote, frequencyToCents } from '../utils/audioMath';
+import { SOLFEGGIO_FREQUENCIES, getClosestNote } from '../utils/audioMath';
 
 const Calculator: React.FC = () => {
     const [baseFreq, setBaseFreq] = useState<number>(440);
@@ -77,8 +77,8 @@ const Calculator: React.FC = () => {
                         key={freq.freq}
                         onClick={() => setSelectedFreq(freq)}
                         className={`p-4 rounded-xl border transition-all duration-300 text-left group hover:scale-[1.02] ${selectedFreq.freq === freq.freq
-                                ? 'bg-accent-purple/20 border-accent-purple shadow-[0_0_20px_rgba(168,85,247,0.3)]'
-                                : 'bg-white/5 border-white/5 hover:bg-white/10'
+                            ? 'bg-accent-purple/20 border-accent-purple shadow-[0_0_20px_rgba(168,85,247,0.3)]'
+                            : 'bg-white/5 border-white/5 hover:bg-white/10'
                             }`}
                     >
                         <div className="flex justify-between items-center mb-1">
