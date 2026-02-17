@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { SOLFEGGIO_FREQUENCIES, getClosestNote } from '../utils/audioMath';
 
 const Calculator: React.FC = () => {
-    const [baseFreq, setBaseFreq] = useState<number>(440);
+    const [baseFreq, setBaseFreq] = useState<number | string>(440);
     const [selectedFreq, setSelectedFreq] = useState(SOLFEGGIO_FREQUENCIES[4]); // Default to 528Hz
 
     const [result, setResult] = useState<{
@@ -19,7 +19,11 @@ const Calculator: React.FC = () => {
         // If I want 528Hz, I need to detune C5 up by some cents.
 
         // Calculate cents difference between Target (Solfeggio) and the closest standard note.
-        const noteInfo = getClosestNote(selectedFreq.freq, baseFreq);
+        if (!baseFreq) {
+            setResult(null);
+            return;
+        }
+        const noteInfo = getClosestNote(selectedFreq.freq, Number(baseFreq));
 
         // The cents deviation returned by getClosestNote tells us how far the target is from the calculated note.
         // If target is 528 and closest note is C5 (523.25), the difference is positive.
@@ -34,7 +38,7 @@ const Calculator: React.FC = () => {
 
         setResult({
             note: noteInfo.note,
-            octave: noteInfo.octave + 1, // Solfeggio frequencies are low? 528Hz is C5. getClosestNote returns octave index. 
+            octave: noteInfo.octave, // Solfeggio frequencies are low? 528Hz is C5. getClosestNote returns octave index. 
             // Logic check: A4 is 440. getClosestNote: (69/12)-1 = 4. Correct.
             // But often standard notation might use different octave numbering? 
             // Scientific Pitch Notation: A4 is 440. 
@@ -63,7 +67,10 @@ const Calculator: React.FC = () => {
                     <input
                         type="number"
                         value={baseFreq}
-                        onChange={(e) => setBaseFreq(Number(e.target.value))}
+                        onChange={(e) => {
+                            const val = e.target.value;
+                            setBaseFreq(val === '' ? '' : Number(val));
+                        }}
                         className="w-full bg-cosmic-bg/50 border border-white/10 rounded-lg py-3 px-4 text-white text-lg focus:ring-2 focus:ring-accent-teal outline-none transition-all"
                     />
                     <span className="text-cosmic-text/60">Hz</span>
