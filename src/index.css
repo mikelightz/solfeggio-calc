@@ -1,22 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-cosmic-bg: #0f172a;
-  --color-cosmic-text: #e2e8f0;
+  /* Brand colors */
+  --color-brand-red-dark: #94150d;
+  --color-brand-beige-light: #fcdfb9;
+  --color-brand-red-bright: #bb2417;
+  --color-brand-rose: #c98a86;
+  --color-background-dark: #0a0a0a;
+  --color-background-card: #141414;
+
+  /* Keep gradient colors for title */
   --color-accent-purple: #a855f7;
   --color-accent-teal: #14b8a6;
   --color-accent-gold: #f59e0b;
-  --font-sans: "Inter", sans-serif;
+
+  --font-serif: "Playfair Display", Times, serif;
+  --font-sans: "Playfair Display", Times, serif;
+  --font-mono: "Inter", sans-serif;
 }
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: var(--font-serif);
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color-scheme: dark;
+  color: var(--color-brand-beige-light);
+  background-color: var(--color-background-dark);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -24,7 +35,12 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ... keep the rest of your body and h1 styles exactly the same ... */
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(148, 21, 13, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 21, 13, 0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
 
 body {
   margin: 0;
